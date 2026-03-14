@@ -1,0 +1,744 @@
+@import "tailwindcss";
+
+body {
+  background-color: #FAFAFA;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #111827;
+}
+
+.markdown-body p {
+  margin-bottom: 1rem;
+}
+
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body pre {
+  background-color: #f8fafc;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.markdown-body code {
+  background-color: #f1f5f9;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.markdown-body pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Meteora Logo Animations */
+:root {
+  --brand-red: #E31E24;
+  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-slow: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-speed: 0.8s;
+  --apple-error: #ff3b30;
+  --apple-surface: #f5f5f7;
+  --border-light: #e5e5ea;
+  --apple-bg: #f5f5f7;
+  --wrapper-bg: #ffffff;
+  --apple-text: #1d1d1f;
+  --apple-text-muted: #86868b;
+  --apple-card-bg: rgba(255, 255, 255, 0.45);
+  --apple-card-border: rgba(255, 255, 255, 0.8);
+  --btn-bg: #ffffff;
+  --btn-text: #5e5e5e;
+  --btn-hover-shadow: rgba(227, 30, 36, 0.12);
+  --modal-bg: rgba(255, 255, 255, 0.85);
+  --input-bg: rgba(0, 0, 0, 0.04);
+}
+
+/* 4K & Ultra-wide Optimization */
+@media (min-width: 2000px) {
+  :root {
+    --chat-max-width: 1400px;
+    --sidebar-width: 320px;
+    font-size: 18px;
+    /* Scale up slightly for 4k */
+  }
+}
+
+@media (min-width: 3000px) {
+  :root {
+    --chat-max-width: 1800px;
+    --sidebar-width: 380px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 100%;
+    font-size: 14px;
+  }
+}
+
+.dark {
+  --apple-bg: #000000;
+  --wrapper-bg: #111111;
+  --apple-text: #f5f5f7;
+  --apple-text-muted: #a1a1a6;
+  --border-light: #333336;
+  --apple-card-bg: rgba(30, 30, 32, 0.55);
+  --apple-card-border: rgba(255, 255, 255, 0.15);
+  --btn-bg: #1d1d1f;
+  --btn-text: #f5f5f7;
+  --btn-hover-shadow: rgba(227, 30, 36, 0.3);
+  --modal-bg: rgba(30, 30, 32, 0.85);
+  --input-bg: rgba(255, 255, 255, 0.08);
+}
+
+.dark {
+  background-color: #111214;
+  color: #f9fafb;
+}
+
+.dark .markdown-body {
+  color: #e5e7eb;
+}
+
+.dark .markdown-body pre {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+.dark .markdown-body code {
+  background-color: #374151;
+  color: #f3f4f6;
+}
+
+.logo-wrapper {
+  cursor: pointer;
+}
+
+.apple-icon {
+  width: 75px;
+  height: auto;
+  transition: transform 0.6s var(--easing);
+}
+
+.path-main {
+  fill: var(--brand-red);
+  stroke: var(--brand-red);
+  stroke-width: 0;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 0;
+  transition: fill 0.3s var(--easing);
+}
+
+.path-main.animate-path {
+  animation: replayPathMain 1.8s var(--easing) forwards;
+}
+
+.path-star {
+  fill: white;
+  stroke: #d1d1d6;
+  stroke-width: 0;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transition: fill 0.3s var(--easing);
+}
+
+.path-star.animate-star {
+  animation: replayPathStar 1.4s var(--easing) 0.3s forwards;
+}
+
+@keyframes replayPathMain {
+  0% {
+    fill: transparent;
+    stroke-width: 2;
+    stroke-dashoffset: 300;
+  }
+
+  70% {
+    fill: transparent;
+    stroke-width: 2;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    fill: var(--brand-red);
+    stroke-width: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes replayPathStar {
+  0% {
+    fill: transparent;
+    stroke-width: 2;
+    stroke-dashoffset: 100;
+  }
+
+  70% {
+    fill: transparent;
+    stroke-width: 2;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    fill: white;
+    stroke-width: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fillMain {
+  to {
+    fill: var(--brand-red);
+    stroke-width: 0;
+  }
+}
+
+@keyframes fillStar {
+  to {
+    fill: white;
+    stroke-width: 0;
+  }
+}
+
+.brand-name {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.95);
+  color: inherit;
+  animation: revealText 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s forwards;
+}
+
+@keyframes revealText {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+.logo-wrapper:hover .apple-icon {
+  transform: scale(1.05);
+}
+
+/* ================= FILE UPLOAD (Meteora Style) ================= */
+.file-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  transition: all 0.4s var(--easing-slow);
+  width: 100%;
+  max-width: 100%;
+}
+
+.dark .file-item {
+  background: #2a2d32;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.file-item.done {
+  animation: applePop 0.5s var(--easing-slow) forwards;
+}
+
+@keyframes applePop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+}
+
+@keyframes appleShake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.file-item.error {
+  border-color: var(--apple-error);
+  animation: appleShake 0.4s var(--easing-slow);
+}
+
+.file-progress-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--brand-red);
+  z-index: 10;
+  transition: width 0.3s linear;
+}
+
+.dark .file-progress-bg {
+  background: rgba(227, 30, 36, 0.15);
+}
+
+.file-item.done .file-progress-bg {
+  background: #22c55e;
+  height: 0;
+  transition: height 0.3s var(--easing-slow) 0.2s;
+}
+
+.file-item.error .file-progress-bg {
+  background: var(--apple-error);
+  height: 2px;
+}
+
+.file-badge {
+  background: var(--apple-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 40px;
+  text-align: center;
+  z-index: 1;
+}
+
+.dark .file-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #9ca3af;
+}
+
+/* ================= BOT THINKING (Meteora Style) ================= */
+.think-path-main {
+  fill: transparent;
+  stroke: var(--brand-red);
+  stroke-width: 4;
+  stroke-dasharray: 260;
+  animation: botThinkingDraw 2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+@keyframes botThinkingDraw {
+  0% {
+    stroke-dashoffset: 260;
+  }
+
+  50% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -260;
+  }
+}
+
+.sidebar-animated {
+  transition: width var(--transition-speed) var(--easing-slow),
+    background-color 0.3s var(--easing);
+}
+
+/* ================= PHASE 2: SWITCHER & ENHANCED CONTENT ================= */
+
+/* Model Switcher */
+.model-switcher-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.model-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  background: white;
+  box-shadow: inset 0 0 0 1px var(--border-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s var(--easing-slow);
+  user-select: none;
+}
+
+.dark .model-btn {
+  background: #1c1f23;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: #d1d5db;
+}
+
+.model-btn:hover,
+.model-btn.active {
+  box-shadow: inset 0 0 0 1px var(--brand-red);
+  color: var(--brand-red);
+}
+
+.model-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), inset 0 0 0 1px var(--border-light);
+  min-width: 220px;
+  padding: 0.5rem;
+  z-index: 50;
+}
+
+.dark .model-dropdown {
+  background: #1c1f23;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.model-option {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.model-option:hover {
+  background: rgba(227, 30, 36, 0.04);
+}
+
+.dark .model-option:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.model-option.active {
+  background: rgba(227, 30, 36, 0.06);
+}
+
+.dark .model-option.active {
+  background: rgba(227, 30, 36, 0.15);
+}
+
+.model-option.active .model-name {
+  color: var(--brand-red);
+}
+
+.model-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--apple-text);
+  display: flex;
+  justify-content: space-between;
+}
+
+.dark .model-name {
+  color: #f3f4f6;
+}
+
+.model-desc {
+  font-size: 0.75rem;
+  color: var(--apple-text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Code Container Premium */
+.code-container {
+  background: #1d1d1f;
+  border: 1px solid #3d3d41;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.25rem 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.code-header {
+  background: #2d2d2f;
+  padding: 0.6rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #3d3d41;
+}
+
+.code-lang {
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.copy-code-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a1a1aa;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+}
+
+.copy-code-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Meteora Table */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.dark .table-container {
+  background: #1c1f23;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.meteora-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.meteora-table th {
+  background: var(--apple-surface);
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  color: var(--apple-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.dark .meteora-table th {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.meteora-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--apple-text);
+}
+
+.dark .meteora-table td {
+  border-color: rgba(255, 255, 255, 0.05);
+  color: #d1d5db;
+}
+
+.table-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.table-badge.success {
+  background: rgba(52, 199, 89, 0.1);
+  color: #28a745;
+}
+
+.table-badge.warning {
+  background: rgba(255, 149, 0, 0.1);
+  color: #ff9500;
+}
+
+/* Animated Charts */
+.chart-container {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.dark .chart-container {
+  background: #1c1f23;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.chart-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dark .chart-header {
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.chart-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--apple-text);
+}
+
+.dark .chart-title {
+  color: #f3f4f6;
+}
+
+.chart-line-draw {
+  fill: none;
+  stroke: var(--brand-red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawChartLine 1.5s var(--easing-slow) forwards;
+}
+
+@keyframes drawChartLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.action-path-draw {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 0;
+}
+
+.action-icon-btn:hover .action-path-draw {
+  animation: drawActionMsg 0.8s var(--easing-slow) forwards;
+}
+
+@keyframes drawActionMsg {
+  0% {
+    stroke-dashoffset: 40;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ================= NEW LOGIN ANIMATIONS ================= */
+@keyframes sunriseSweep {
+  0% {
+    mask-position: 100% 0;
+    -webkit-mask-position: 100% 0;
+  }
+
+  100% {
+    mask-position: 0% 0;
+    -webkit-mask-position: 0% 0;
+  }
+}
+
+@keyframes aiBreathing {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(227, 30, 36, 0.1));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 15px rgba(227, 30, 36, 0.5));
+    transform: scale(1.02);
+  }
+}
+
+@keyframes fadeInError {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.shake-animation {
+  animation: appleShake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+  border-color: rgba(255, 59, 48, 0.4) !important;
+  box-shadow: 0 20px 40px rgba(255, 59, 48, 0.05), inset 0 0 0 1px rgba(255, 59, 48, 0.4) !important;
+}
+
+.lit-peaks {
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 60%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: sunriseSweep 3.5s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+  animation-delay: 0.5s !important;
+}
+
+.ai-pulse {
+  animation: aiBreathing 4s ease-in-out infinite !important;
+}
+
+.chat-container-fluid {
+  width: 100%;
+  max-width: var(--chat-max-width, 48rem);
+  margin-left: auto;
+  margin-right: auto;
+}
